@@ -1,0 +1,111 @@
+    <?php
+
+
+
+                      if (isset($_POST['app'])) {
+                        $froute=$_POST['froute'];
+                                                $lroute=$_POST['lroute'];
+                       // $depart=$_POST['depart'];
+                       // $duration=$_POST['duration'];
+                       // $arrive=$_POST['arrive'];
+                       // $price=$_POST['price'];
+
+                     //   $sql1="SELECT * FROM `schedule` where category='$cat'";
+                       // $qry=mysqli_query($con,$sql1);
+                        //if($qry){
+                          //$_SESSION['alert']=1;
+                          $myroute=$froute." to ".$lroute;
+                          $_SESSION['myroute']=$myroute;
+                           echo "<script>alert('".$myroute."');</script>";
+                        
+                      }
+                      else
+                      {
+                        echo"<script>alert('fail');</script>";
+                      }
+
+ $sql="SELECT * FROM `category`";
+                         
+                            $cat=$_SESSION['category'];
+                            $tm_g=$_SESSION['tm_g'];
+                            $tm_l=$_SESSION['tm_l'];
+                            $ty=$_SESSION['ty'];
+                         
+                           if (!$_SESSION['category']=="") {
+                            $sql="SELECT * FROM `category` where category='$cat'";
+
+
+
+                           } 
+
+
+                           if (!$_SESSION['category']=="" and !$_SESSION['myroute']) {
+                           
+                                $myroute=$_SESSION['myroute'];
+                            $sql="SELECT * FROM `category` where category='$cat' and select_route='$myroute';";
+
+
+
+                           } 
+//done
+                           if (!$_SESSION['ty']=="") {
+                            $sql="SELECT * FROM `category` where bus_type='$ty'";
+                           }
+
+                           if (!$_SESSION['ty']=="" and !$_SESSION['myroute']) {
+
+                                $myroute=$_SESSION['myroute'];
+                            $sql="SELECT * FROM `category` where bus_type='$ty' and select_route='$myroute';";
+                           }
+
+//done
+
+                           if (!$_SESSION['tm_g']=="") {
+                            $sql="SELECT * FROM `category` where  timing>'$tm_g' and timing<'$tm_l';";
+                           }
+
+                           if (!$_SESSION['tm_g']=="" and !$_SESSION['myroute']=="") {
+
+                                $myroute=$_SESSION['myroute'];
+                            $sql="SELECT * FROM `category` where  timing>'$tm_g' and timing<'$tm_l' and select_route='$myroute';";
+                           }
+
+//done
+                           if (!$_SESSION['category']=="" and !$_SESSION['ty']=="") {
+                            $sql="SELECT * FROM `category` where category='$cat' and bus_type='$ty'";
+
+
+
+                           }
+
+                            if (!$_SESSION['category']=="" and !$_SESSION['ty']=="" and !$_SESSION['myroute']=="") {
+                            
+                                $myroute=$_SESSION['myroute'];
+                            $sql="SELECT * FROM `category` where category='$cat' and bus_type='$ty' and select_route='$myroute'";
+
+
+
+                           }
+
+
+
+                           //done
+
+                           if (!$_SESSION['category']=="" and !$_SESSION['ty']=="" and !$_SESSION['tm_g']=="") {
+
+
+                            $sql="SELECT * FROM `category` where category='$cat' and bus_type='$ty' and timing>'$tm_g' and timing<'$tm_l'";
+
+
+
+                           }  
+
+
+                           if (!$_SESSION['category']=="" and !$_SESSION['ty']=="" and !$_SESSION['tm_g']=="" and !$_SESSION['myroute']=="") {
+
+                                $myroute=$_SESSION['myroute'];
+                            $sql="SELECT * FROM `category` where category='$cat' and bus_type='$ty' and timing>'$tm_g' and timing<'$tm_l' and select_route='$myroute'";
+
+
+
+                           }  
